@@ -1,63 +1,33 @@
 # Heng Zhang · 张恒
 
-**Computer Science & Business Analytics undergraduate at Nanyang Technological University, Singapore.**
+**AI Algorithm Intern at Stardust AI** · **Undergraduate Researcher at NTU GrAIL**
 
-I work on multimodal learning, AI agents, and model evaluation, with a focus on implementing research ideas and building experiments that make model behaviour easier to understand.
+I study how AI agents remember user preferences. When an agent forgets one, I trace what it stored, what it retrieved and what it used in the answer.
 
-[Academic homepage](https://hzhang086.github.io/) · [Email](mailto:HZHANG086@e.ntu.edu.sg) · [LinkedIn](https://www.linkedin.com/in/heng-zhang-734747321/)
+I’m studying Computer Science and Business (Business Analytics) at NTU Singapore. I expect to complete my double degree in May 2028.
 
-## Featured research — MO-RiskVAE
+**Seeking a summer 2027 AI internship** in Singapore, Shanghai or Beijing.<br>
+Early May to early August · 3 months · 5 days a week, full-time
 
-### Multi-omics survival risk modeling in multiple myeloma
+[Portfolio](https://hzhang086.github.io/) · [中文主页](https://hzhang086.github.io/zh.html) · [English CV](https://hzhang086.github.io/assets/Heng-Zhang-CV-EN.pdf?v=202612) · [中文简历](https://hzhang086.github.io/assets/Heng-Zhang-CV-CN.pdf?v=202612) · [LinkedIn](https://www.linkedin.com/in/heng-zhang-734747321/) · [Email](mailto:HZHANG086@e.ntu.edu.sg)
 
-[**Research code →**](https://github.com/HZHANG086/MO-RiskVAE) · [**Paper · arXiv:2604.06267 →**](https://arxiv.org/abs/2604.06267)
+## Agent memory and evaluation
 
-**Paper co-author and author of the experimental research code and extensions.**
+### [MemRoute](https://github.com/HZHANG086/MemRoute) · When should an agent search its history?
 
-MO-RiskVAE investigates how latent regularization and representation design affect survival prediction from heterogeneous omics and clinical data. The experiments study regularization scale, MMD/HSIC alternatives, and a hybrid continuous–discrete latent space using Gumbel–Softmax.
+A user names Dana as project owner, then withdraws the assignment. Search still finds Dana’s name. Can the agent cite the withdrawal?
 
-**My implementation contributions**
+Removing up to two irrelevant messages changed the router’s decision in **70 of 110 synthetic histories**. The correct answers and citations stayed the same. Retraining without archive counts reduced those changes to **0 of 110** on the same test.
 
-- **Model experiments:** implemented research extensions and ablation code for latent regularization and continuous–discrete representations.
-- **Evaluation workflows:** wrote experiment orchestration, seed aggregation, C-index evaluation, bootstrap confidence intervals, and paired-comparison utilities.
-- **Research analysis:** wrote scripts for latent-space analysis, risk stratification, Kaplan–Meier plots, and experimental figures.
+[Failure analysis](https://github.com/HZHANG086/MemRoute/blob/main/docs/technical-note.md) · [LoCoMo and LongMemEval results](https://github.com/HZHANG086/MemRoute/blob/main/results/public/scores.csv) · [中文指南](https://github.com/HZHANG086/MemRoute/blob/main/docs/zh-CN.md)
 
-The work builds on the [MyeVAE framework](https://github.com/JiaGengChang/myevae); upstream authorship and license notices are retained. The public repository contains the available experimental source, with patient-level data and checkpoints excluded. Its README documents the current reproduction limitations.
+### [RAG evaluation](https://github.com/HZHANG086/rag-security-infra/tree/rag-evaluation-inspect/evaluation) · Can a correct answer still have the wrong citation?
 
-*MO-RiskVAE: A Multi-Omics Variational Autoencoder for Survival Risk Modeling in Multiple Myeloma* — Zixuan Chen, **Heng Zhang**, YuPeng Qin, WenPeng Xing, Qiang Wang, Da Wang, Changting Lin, Meng Han. **arXiv preprint, 2026.**
+With a prefix filter, Qwen2.5-0.5B-Instruct got the facts right on **7 of 8** clean questions. All seven answers had missing or incorrect citations. After LoRA fine-tuning, **8 of 8** answers had both the right fact and a valid citation. I held evidence fixed across 32 synthetic test cases and used Inspect AI to rescore 160 recorded responses across splits and model settings.
 
-## Independently developed platform — Nextruments / GasMind
+## Selected research and applications
 
-[**Live platform →**](https://www.nextruments.com/) · [**Platform knowledge base →**](https://github.com/HZHANG086/GasMind-Knowledge-Base)
-
-**I independently designed and developed the entire Nextruments / GasMind agent platform.**
-
-The platform supports gas-detection and industrial instrument selection through natural-language requirements, knowledge-graph retrieval, product comparison, and evidence-backed recommendation explanations.
-
-The published platform knowledge base contains **3,488 nodes and 6,800 relations**, covering instrument instances, measurement targets, detection principles, industry scenarios, and ontology structure.
-
-## Selected application — GasAI-Select
-
-[**Code & local demo →**](https://github.com/HZHANG086/GasAI-Select)
-
-An interactive instrument-selection prototype built with Python and Streamlit. I implemented natural-language requirement parsing, Chinese budget matching, explainable candidate ranking, and the application interface. The public edition runs offline with 12 fictional product records and includes six passing retrieval, data-hygiene, and UI tests.
-
-**Stack:** Python · Streamlit · rule-based retrieval · synthetic data. No API key or external model service is required.
-
-## Research interests
-
-| Area | Focus |
-| --- | --- |
-| Multimodal learning | Multi-omics integration, variational autoencoders, survival modeling |
-| AI agents | Retrieval-augmented generation, knowledge graphs, scientific workflows |
-| Model evaluation | Controlled ablations, robustness testing, statistical comparisons |
-
-## Background & tools
-
-- **Education:** dual degree in Computer Science and Business, specialising in Business Analytics, at NTU.
-- **Research:** NTU Generative AI Lab; Xidian University’s Hangzhou Research Institute; previously Zhejiang University’s Binjiang Research Institute.
-- **Tools:** Python, PyTorch, scikit-learn, NumPy, pandas, Linux, Git, Java, and C/C++.
-
-For research details, project context, and my CV, visit my [academic homepage](https://hzhang086.github.io/).
-
-
+- **[GasMind](https://github.com/HZHANG086/GasMind-Knowledge-Base)** · I built Nextruments to turn Chinese instrument requirements into ranked recommendations with sources. The public Neo4j graph has 3,488 nodes and 6,800 relationships. [GasAI-Select](https://github.com/HZHANG086/GasAI-Select) is a separate offline demo with 12 fictional products.
+- **[MO-RiskVAE](https://github.com/HZHANG086/MO-RiskVAE)** · As co-first author of the [arXiv preprint](https://arxiv.org/abs/2604.06267), I implemented multimodal survival models and controlled ablations. The hybrid model’s best single-run validation C-index was **0.7788**, compared with 0.7419 for the β-KL baseline.
+- **[DUET](https://github.com/HZHANG086/duet-agent-platform)** · I trained and validated MLP expert heads on frozen DINOv2 features for our TikTok TechJam team. [Replay three image reviews](https://hzhang086.github.io/duet-agent-platform/) to inspect expert votes and the effect of JPEG compression.
+- **[Cross-domain sentiment classification](https://github.com/HZHANG086/SC4001-GP/tree/submission/group-111)** · I ran 45 RoBERTa LoRA experiments for our team. With 6,400 labelled IMDb reviews, LoRA averaged **94.06%** accuracy on Yelp and Amazon. Full fine-tuning averaged 93.89%.
